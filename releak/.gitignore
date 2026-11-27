@@ -1,5 +1,6 @@
 # export from the app
 *.mp4
+!docs/*.mp4
 releak_*.png
 
 # OS and editor files

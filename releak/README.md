@@ -1,5 +1,8 @@
 # releak — signal effects for artwork (v1.2)
 
+![releak screenshot](docs/screenshot.jpg)
+▶ [Watch the demo](docs/releak-demo.mp4)
+
 releak turns layered artwork into signal-driven motion posters, using ideas from
 telecommunications: SNR, SSTV, radar phosphor, spectrum waterfalls, QAM, multipath.
 

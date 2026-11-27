@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <title>releak</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!-- Top bar -->
+  <header id="topbar">
+    <div class="brand">releak <span>signal effects for artwork</span></div>
+    <div class="actions">
+      <button id="btn-undo" title="Undo (Ctrl+Z)" disabled>↶</button>
+      <button id="btn-redo" title="Redo (Ctrl+Shift+Z)" disabled>↷</button>
+      <span class="sep"></span>
+      <button id="btn-import">Import images</button>
+      <button id="btn-open">Open project</button>
+      <button id="btn-save">Save project</button>
+      <span class="sep"></span>
+      <button id="btn-play">Pause</button>
+      <select id="sel-quality" title="Preview quality (exports are always full quality)">
+        <option value="1">Preview: full</option>
+        <option value="0.5">Preview: half (faster)</option>
+      </select>
+      <label class="chk inline"><input type="checkbox" id="btn-box" checked>Selection box</label>
+      <span class="sep"></span>
+      <button id="btn-help" title="Help and about (?)">?</button>
+    </div>
+    <input type="file" id="file-input" accept="image/png,image/jpeg,image/webp" multiple hidden>
+    <input type="file" id="project-input" accept=".json,application/json" hidden>
+  </header>
+
+  <!-- Left: layers -->
+  <aside id="left">
+    <section class="sec">
+      <h3>LAYERS <small>(top = front)</small></h3>
+      <div id="layers"></div>
+    </section>
+    <div class="hint">
+      Drag a layer on the canvas to move it.<br>
+      Space: pause · ←/→: step frame<br>
+      S: save PNG · R: record MP4<br>
+      Ctrl+Z: undo · ?: help
+    </div>
+  </aside>
+
+  <!-- Middle: canvas -->
+  <main id="stage">
+    <div id="dropzone">
+      <div>
+        <strong>Drop PNG / JPG files here</strong><br>
+        each file becomes a layer<br><br>
+        or drop a <em>.releak.json</em> project to open it
+      </div>
+    </div>
+  </main>
+
+  <!-- Right: selected layer + global settings -->
+  <aside id="right">
+    <div id="inspector"></div>
+    <div id="global"></div>
+  </aside>
+
+  <div id="toast"></div>
+
+  <!-- Opening screen (runs first, while the app loads underneath) -->
+  <script src="js/splash.js"></script>
+
+  <!-- Libraries (stored locally, no internet needed) -->
+  <script src="libs/p5.min.js"></script>
+  <script src="libs/mp4-muxer.js"></script>
+
+  <!-- App: order matters (state → effects → UI → main) -->
+  <script src="js/state.js"></script>
+  <script src="js/color.js"></script>
+  <script src="js/effects/registry.js"></script>
+  <script src="js/layers.js"></script>
+  <script src="js/effects/plain.js"></script>
+  <script src="js/effects/particles.js"></script>
+  <script src="js/effects/sstv.js"></script>
+  <script src="js/effects/waterfall.js"></script>
+  <script src="js/effects/ascii.js"></script>
+  <script src="js/effects/constellation.js"></script>
+  <script src="js/effects/quantize.js"></script>
+  <script src="js/effects/radar.js"></script>
+  <script src="js/effects/halo.js"></script>
+  <script src="js/effects/interference.js"></script>
+  <script src="js/effects/grain.js"></script>
+  <script src="js/effects/ghosting.js"></script>
+  <script src="js/effects/packetloss.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/io.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/ui/controls.js"></script>
+  <script src="js/ui/panels.js"></script>
+  <script src="js/ui/help.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

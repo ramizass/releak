@@ -1,0 +1,129 @@
+// =====================================================================
+// io.js — importing images, saving and opening projects.
+//
+// A project file (.releak.json) contains every setting AND the images
+// themselves (embedded as text), so one file is enough to reopen a work
+// on any computer.
+// =====================================================================
+
+const IO = {
+  // Read a File as a data URL (the image encoded as text)
+  readAsDataURL(file) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+  },
+
+  loadImageAsync(url) {
+    return new Promise((resolve, reject) => loadImage(url, resolve, reject));
+  },
+
+  async importFiles(fileList) {
+    const files = [...fileList].filter((f) => /image\/(png|jpeg|webp)/.test(f.type));
+    if (!files.length) { App.toast('Only PNG, JPG or WebP images can be imported.'); return; }
+    // Opening a project file by dropping it also works
+    App.toast(`Importing ${files.length} image(s)…`);
+    for (const f of files) {
+      const url = await this.readAsDataURL(f);
+      const img = await this.loadImageAsync(url);
+      Layers.add(Layers.create(img, f.name.replace(/\.[^.]+$/, ''), url));
+    }
+    App.refresh();
+    App.toast(`Imported ${files.length} image(s).`);
+  },
+
+  // The example project shipped in projects/ (needs Live Server or a web host)
+  async openExample() {
+    if (State.layers.length && !confirm('Open the example project? Unsaved changes will be lost.')) return;
+    try {
+      const res = await fetch('projects/divine-interference.releak.json');
+      if (!res.ok) throw new Error(res.status);
+      await this.loadProject(await res.json());
+    } catch (e) {
+      App.toast('Could not load the example. Open the app with Live Server, not by double-clicking.');
+    }
+  },
+
+  // --- Save -----------------------------------------------------------
+  saveProject() {
+    const data = {
+      app: 'releak',
+      version: State.version,
+      canvas: State.canvas,
+      background: State.background,
+      palette: State.palette,
+      signal: State.signal,
+      overlays: State.overlays,
+      layers: State.layers.map((L) => ({
+        name: L.name, image: L.dataURL, visible: L.visible,
+        x: L.x, y: L.y, scale: L.scale, opacity: L.opacity, brightness: L.brightness,
+        usePalette: L.usePalette, invert: L.invert, keyBlack: L.keyBlack, blend: L.blend,
+        mode: L.mode, params: L.params, modifiers: L.modifiers,
+      })),
+    };
+    const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+    downloadBlob(blob, 'project.releak.json');
+    History.dirty = false;
+    App.toast('Project saved (check your Downloads folder).');
+  },
+
+  // --- Open -----------------------------------------------------------
+  async openProjectFile(file) {
+    try {
+      const data = JSON.parse(await file.text());
+      await this.loadProject(data);
+    } catch (e) {
+      console.error(e);
+      App.toast('Could not open this file: ' + e.message);
+    }
+  },
+
+  async loadProject(data) {
+    // projects from earlier versions (tech-des, afterglow) still open
+    if (!['releak', 'afterglow', 'tech-des'].includes(data.app)) throw new Error('not a releak project');
+    App.toast('Opening project…');
+    State.layers = [];
+    State.selectedId = null;
+    Object.assign(State.palette, data.palette);
+    Object.assign(State.background, { mode: 'palette', color: '#000000' }, data.background || {});
+    Object.assign(State.signal, data.signal);
+    State.overlays = data.overlays || {};
+    ensureOverlays();
+    Palette.rebuild();
+    App.setCanvasSize(data.canvas.w, data.canvas.h, true);
+    for (const d of data.layers) {
+      const img = await this.loadImageAsync(d.image);
+      const L = Layers.create(img, d.name, d.image);
+      Object.assign(L, {
+        visible: d.visible, x: d.x, y: d.y, scale: d.scale, opacity: d.opacity,
+        brightness: d.brightness, usePalette: d.usePalette,
+        invert: !!d.invert, keyBlack: !!d.keyBlack, blend: d.blend || 'source-over',
+        mode: Effects.modes[d.mode] ? d.mode : 'plain',
+        params: d.params || {}, modifiers: d.modifiers || {},
+      });
+      Layers.ensureParams(L);
+      Layers.retint(L);
+      Layers.add(L);
+    }
+    State.frame = 0;
+    App.updateBackgroundView();
+    GlobalPanel.render();
+    App.refresh();
+    History.reset();
+    App.toast('Project opened.');
+  },
+};
+
+function downloadBlob(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}

@@ -1,7 +1,7 @@
 // =====================================================================
 // io.js — importing images, saving and opening projects.
 //
-// A project file (.releak.json) contains every setting AND the images
+// A project file (.relic.json) contains every setting AND the images
 // themselves (embedded as text), so one file is enough to reopen a work
 // on any computer.
 // =====================================================================
@@ -39,9 +39,11 @@ const IO = {
   async openExample() {
     if (State.layers.length && !confirm('Open the example project? Unsaved changes will be lost.')) return;
     try {
-      const res = await fetch('projects/divine-interference.releak.json');
+      let res = await fetch('projects/divine-interference.relic.json');
+      if (!res.ok) res = await fetch('projects/divine-interference.releak.json');   // older file name
       if (!res.ok) throw new Error(res.status);
       await this.loadProject(await res.json());
+      App.setProjectName('divine-interference');
     } catch (e) {
       App.toast('Could not load the example. Open the app with Live Server, not by double-clicking.');
     }
@@ -50,7 +52,7 @@ const IO = {
   // --- Save -----------------------------------------------------------
   saveProject() {
     const data = {
-      app: 'releak',
+      app: 'relic',
       version: State.version,
       canvas: State.canvas,
       background: State.background,
@@ -65,7 +67,7 @@ const IO = {
       })),
     };
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
-    downloadBlob(blob, 'project.releak.json');
+    downloadBlob(blob, (App.projectName || 'project') + '.relic.json');
     History.dirty = false;
     App.toast('Project saved (check your Downloads folder).');
   },
@@ -75,6 +77,7 @@ const IO = {
     try {
       const data = JSON.parse(await file.text());
       await this.loadProject(data);
+      App.setProjectName(file.name.replace(/(\.relic|\.releak)?\.json$/i, ''));
     } catch (e) {
       console.error(e);
       App.toast('Could not open this file: ' + e.message);
@@ -82,8 +85,8 @@ const IO = {
   },
 
   async loadProject(data) {
-    // projects from earlier versions (tech-des, afterglow) still open
-    if (!['releak', 'afterglow', 'tech-des'].includes(data.app)) throw new Error('not a releak project');
+    // projects from earlier versions (releak, afterglow, tech-des) still open
+    if (!['relic', 'releak', 'afterglow', 'tech-des'].includes(data.app)) throw new Error('not a relic project');
     App.toast('Opening project…');
     State.layers = [];
     State.selectedId = null;

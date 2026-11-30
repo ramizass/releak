@@ -9,39 +9,29 @@ const Help = {
   html: `
     <div class="help-box">
       <button class="help-close" aria-label="Close">×</button>
-      <h2>releak</h2>
+      <h2>relic</h2>
       <p class="help-lead">Signal effects for artwork. Turn layered images into motion posters
-      that behave like radio signals, then export PNG or MP4.</p>
+      that behave like radio signals, then export PNG or MP4. Press ? any time for the shortcuts.</p>
 
       <h3>QUICK START</h3>
       <ol>
-        <li>Drop PNG / JPG files on the page. Each file becomes a layer.</li>
-        <li>Select a layer and pick a <b>render mode</b> (Particles, SSTV, Radar, ASCII…).</li>
-        <li>Add <b>modifiers</b> (ghosting, packet loss) and <b>overlays</b> (halo, interference, grain).</li>
-        <li>Choose a palette, then <b>Save PNG</b> or <b>Record MP4</b>. Loops are seamless.</li>
-        <li><b>Save project</b> keeps everything, images included, in one .releak.json file.</li>
+        <li><b>Import images</b> (or drop them on the page). Each file becomes a layer on the left.</li>
+        <li>Select a layer. In the <b>Layer</b> tab, click <b>Change</b> to pick its effect.</li>
+        <li>Switch on <b>modifiers</b> (ghosting, packet loss) for that layer if you like.</li>
+        <li>Click empty canvas or the <b>Canvas</b> tab for size, palette, motion and overlays.</li>
+        <li><b>Export</b> (top right) saves a PNG or a seamless MP4 loop.</li>
+        <li><b>Save project</b> (project menu, Ctrl+S) keeps everything, images included, in one .relic.json file.</li>
       </ol>
-      <div class="row"><button id="help-example">Open the example project</button></div>
-
-      <h3>SHORTCUTS</h3>
-      <table>
-        <tr><td>Space</td><td>pause / play</td></tr>
-        <tr><td>← / →</td><td>step one frame (paused)</td></tr>
-        <tr><td>Ctrl + Z</td><td>undo</td></tr>
-        <tr><td>Ctrl + Shift + Z · Ctrl + Y</td><td>redo</td></tr>
-        <tr><td>S</td><td>save PNG</td></tr>
-        <tr><td>R</td><td>record MP4</td></tr>
-        <tr><td>?</td><td>this window</td></tr>
-      </table>
+      <div class="row" style="margin-top:12px"><button id="help-example" class="link">Open the example project</button></div>
 
       <h3>THE SIGNAL</h3>
       <p>Every effect follows one shared signal-to-noise ratio (SNR) that rises and falls once
       per loop. Low SNR: the image breaks into noise. High SNR: it comes back into focus.</p>
 
-      <h3>WHY “RELEAK”</h3>
-      <p><b>Relic</b> radiation is the faint glow left from the Big Bang, first found in 1964 as
-      stubborn noise in a radio antenna. <b>Spectral leakage</b> is signal energy spilling into
-      places it shouldn't be. Releak sits between the two: images that leak back out of the noise.</p>
+      <h3>WHY “RELIC”</h3>
+      <p><b>Relic radiation</b> is the faint glow left over from the Big Bang, first found in 1964
+      as stubborn noise in a radio antenna. Every image here is treated the same way: a signal
+      that survives the noise, faint but still there.</p>
 
       <h3>PRIVACY</h3>
       <p>Your images are processed in your browser. They are never uploaded anywhere.</p>
@@ -66,12 +56,12 @@ const Help = {
   isOpen() { return !!(this.el && this.el.classList.contains('show')); },
 };
 
-// Releak needs a big screen (panels + canvas). On small screens, say so once.
+// relic needs a big screen (panels + canvas). On small screens, say so once.
 function smallScreenNotice() {
   if (window.innerWidth >= 900) return;
   const n = document.createElement('div');
   n.id = 'small-screen';
-  n.innerHTML = `<div><strong>releak works best on a computer.</strong><br>
+  n.innerHTML = `<div><strong>relic works best on a computer.</strong><br>
     The editor needs a wide screen and a mouse.<br><br>
     <button>Continue anyway</button></div>`;
   n.querySelector('button').onclick = () => n.remove();

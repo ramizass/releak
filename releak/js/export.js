@@ -25,7 +25,7 @@ const Exporter = {
     if (this.busy) return;
     const g = this.buffer(State.canvas.w * scale, State.canvas.h * scale);
     Renderer.render(g, State.frame);
-    saveCanvas(g, `releak_${g.width}x${g.height}_f${nf(State.frame % loopFrames(), 3)}`, 'png');
+    saveCanvas(g, `relic_${g.width}x${g.height}_f${nf(State.frame % loopFrames(), 3)}`, 'png');
   },
 
   async mp4(scale, loops) {
@@ -75,14 +75,14 @@ const Exporter = {
         frame.close();
         while (encoder.encodeQueueSize > 4) await sleep(5);
         if (i % 5 === 0) {
-          GlobalPanel.setStatus(`Rendering ${i + 1} / ${total} frames…`, true);
+          GlobalPanel.setStatus(`Rendering ${i + 1} / ${total} frames…`, true, (i + 1) / total);
           await sleep(0);
         }
       }
       await encoder.flush();
       if (failed) throw failed;
       muxer.finalize();
-      const name = `releak_${W}x${H}_${State.signal.loopSeconds * loops}s.mp4`;
+      const name = `relic_${W}x${H}_${State.signal.loopSeconds * loops}s.mp4`;
       downloadBlob(new Blob([muxer.target.buffer], { type: 'video/mp4' }), name);
       GlobalPanel.setStatus(`Saved ${name}`, false);
     } catch (e) {

@@ -37,7 +37,10 @@ const History = {
     this.stack.push(s);
     if (this.stack.length > this.limit) this.stack.shift();
     this.index = this.stack.length - 1;
-    if (this.stack.length > 1) this.dirty = true;
+    // Selecting a layer is remembered for undo, but it is not an unsaved change
+    const content = s.replace(/"selectedId":[^,]*,/, '');
+    if (this._content !== undefined && content !== this._content) this.dirty = true;
+    this._content = content;
     this.updateButtons();
   },
 

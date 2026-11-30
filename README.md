@@ -2,7 +2,7 @@
 
 ![relic screenshot](docs/screenshot.jpg)
 
-▶ [Watch the demo](docs/releak-demo.mp4) (recorded with the v1 interface, under the old name *releak*)
+▶ [Watch the demo](docs/relic-demo.mp4)
 
 relic turns layered artwork into signal-driven motion posters, using ideas from
 telecommunications: SNR, SSTV, radar phosphor, spectrum waterfalls, QAM, multipath.

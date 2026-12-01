@@ -4,6 +4,8 @@
 
 ▶ [Watch the demo](docs/relic-demo.mp4)
 
+📒 [Build log](docs/build-log/README.md) — how relic was built, step by step and command by command
+
 relic turns layered artwork into signal-driven motion posters, using ideas from
 telecommunications: SNR, SSTV, radar phosphor, spectrum waterfalls, QAM, multipath.
 

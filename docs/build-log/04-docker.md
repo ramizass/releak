@@ -1,6 +1,6 @@
 # 04 — Docker: run relic in a container
 
-**Date:** 30 Nov – 1 Dec 2026 · **Status:** in progress
+**Date:** 30 Nov – 1 Dec 2026 · **Status:** done
 
 ## Goal
 
@@ -187,7 +187,7 @@ laptop changes neither the image nor a running container. Rebuild, then run agai
 | `failed to read dockerfile: open Dockerfile: no such file or directory` | `Dockerfile` and `.dockerignore` were created in the parent folder (VS Code had the parent folder open) | move them into the app folder; open only the app folder in VS Code |
 | `ERR_SSL_PROTOCOL_ERROR` at `https://localhost:8080` | the browser spoke HTTPS (TLS) but Nginx only speaks plain HTTP | use `http://localhost:8080`; if Edge forces HTTPS, use `http://127.0.0.1:8080` or turn off *Automatic HTTPS* |
 
-## Result (so far)
+## Result
 
 relic runs from a Docker image at http://localhost:8080, served by Nginx inside a
 Linux container. Next: a custom Nginx configuration (caching, compression, security
